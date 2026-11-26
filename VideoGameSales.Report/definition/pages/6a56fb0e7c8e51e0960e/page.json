@@ -1,0 +1,173 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "6a56fb0e7c8e51e0960e",
+  "displayName": "Video Game Sales",
+  "displayOption": "FitToWidth",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#E3E3E3'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#E3E3E3'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "84b817bc9755567ba3fa",
+      "target": "2a3850695c5651afb36e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "84b817bc9755567ba3fa",
+      "target": "ea84fe1f2492503aad1f",
+      "type": "DataFilter"
+    },
+    {
+      "source": "84b817bc9755567ba3fa",
+      "target": "ef149f065a75526f935a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "84b817bc9755567ba3fa",
+      "target": "90a40edee9065bee8fef",
+      "type": "DataFilter"
+    },
+    {
+      "source": "84b817bc9755567ba3fa",
+      "target": "a8864c58a80e53c791ba",
+      "type": "DataFilter"
+    },
+    {
+      "source": "84b817bc9755567ba3fa",
+      "target": "b34e7859477a50cd98d8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "84b817bc9755567ba3fa",
+      "target": "7416e49d85d75ff4bef5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "84b817bc9755567ba3fa",
+      "target": "45b45d77f7b856f59ac1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b34e7859477a50cd98d8",
+      "target": "a8864c58a80e53c791ba",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b34e7859477a50cd98d8",
+      "target": "2a3850695c5651afb36e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b34e7859477a50cd98d8",
+      "target": "84b817bc9755567ba3fa",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b34e7859477a50cd98d8",
+      "target": "ea84fe1f2492503aad1f",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b34e7859477a50cd98d8",
+      "target": "ef149f065a75526f935a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b34e7859477a50cd98d8",
+      "target": "90a40edee9065bee8fef",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b34e7859477a50cd98d8",
+      "target": "7416e49d85d75ff4bef5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b34e7859477a50cd98d8",
+      "target": "45b45d77f7b856f59ac1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "45b45d77f7b856f59ac1",
+      "target": "7416e49d85d75ff4bef5",
+      "type": "DataFilter"
+    },
+    {
+      "source": "45b45d77f7b856f59ac1",
+      "target": "b34e7859477a50cd98d8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "45b45d77f7b856f59ac1",
+      "target": "2a3850695c5651afb36e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "45b45d77f7b856f59ac1",
+      "target": "84b817bc9755567ba3fa",
+      "type": "NoFilter"
+    },
+    {
+      "source": "45b45d77f7b856f59ac1",
+      "target": "ea84fe1f2492503aad1f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "45b45d77f7b856f59ac1",
+      "target": "a8864c58a80e53c791ba",
+      "type": "NoFilter"
+    },
+    {
+      "source": "45b45d77f7b856f59ac1",
+      "target": "ef149f065a75526f935a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "45b45d77f7b856f59ac1",
+      "target": "90a40edee9065bee8fef",
+      "type": "NoFilter"
+    }
+  ]
+}

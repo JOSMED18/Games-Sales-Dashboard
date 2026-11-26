@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "VideoGameSales"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4c03e6cf-42be-5a09-8efa-12cce3ffa4d0"
+  }
+}

@@ -1,0 +1,76 @@
+table dimPublisher
+	lineageTag: 6bdde1ba-454e-5cfe-ad84-744ee44a4ee8
+
+	/// Cleaned publisher name. Sorted by Publisher Rank so the wall runs 1 to 20.
+	column PublisherClean
+		dataType: string
+		isKey
+		lineageTag: c27a466a-0e53-5ff7-9e95-3711d0837a60
+		summarizeBy: none
+		sourceColumn: PublisherClean
+		sortByColumn: 'Publisher Rank'
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Top N publishers by name, else Other; Unknown kept separate.
+	column PublisherGroup
+		dataType: string
+		lineageTag: 661ffcf4-c4cb-5dec-bbac-b2dffb7948c0
+		summarizeBy: none
+		sourceColumn: PublisherGroup
+		sortByColumn: 'PublisherGroup Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PublisherGroup Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 51806677-6dd1-530c-90fd-59ad7b644fd6
+		summarizeBy: none
+		sourceColumn: PublisherGroup Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Publisher Rank'
+		dataType: int64
+		formatString: 0
+		lineageTag: da770f54-914d-555d-9804-4ac418bdbe24
+		summarizeBy: none
+		sourceColumn: Publisher Rank
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Full image URL from the Logo Mapping query (top 20 publishers).
+	column 'Logo URL'
+		dataType: string
+		lineageTag: 7ef0bbf0-5a74-5105-a64d-35da2457b96a
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: Logo URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimPublisher = m
+		mode: import
+		source =
+				let
+				    Source = Table.Group(stgGames, {"PublisherClean"}, {{"Sales", each List.Sum([Global_Sales]), type number}}),
+				    Known = Table.SelectRows(Source, each [PublisherClean] <> "Unknown"),
+				    Sorted = Table.Sort(Known, {{"Sales", Order.Descending}, {"PublisherClean", Order.Ascending}}),
+				    Ranked = Table.AddIndexColumn(Sorted, "Publisher Rank", 1, 1, Int64.Type),
+				    UnknownRow = Table.AddColumn(Table.SelectRows(Source, each [PublisherClean] = "Unknown"), "Publisher Rank", each null, Int64.Type),
+				    Combined = Table.Combine({Ranked, UnknownRow}),
+				    // Top-N cutoff = query parameter "Top N Publishers" (default 15). Unknown is never ranked.
+				    #"Added Group" = Table.AddColumn(Combined, "PublisherGroup", each if [PublisherClean] = "Unknown" then "Unknown" else if [Publisher Rank] <= #"Top N Publishers" then [PublisherClean] else "Other", type text),
+				    #"Added Group Order" = Table.AddColumn(#"Added Group", "PublisherGroup Order", each if [PublisherClean] = "Unknown" then #"Top N Publishers" + 2 else if [Publisher Rank] <= #"Top N Publishers" then [Publisher Rank] else #"Top N Publishers" + 1, Int64.Type),
+				    #"Merged Logos" = Table.NestedJoin(#"Added Group Order", {"PublisherClean"}, #"Logo Mapping", {"PublisherClean"}, "Logos", JoinKind.LeftOuter),
+				    #"Expanded Logos" = Table.ExpandTableColumn(#"Merged Logos", "Logos", {"Logo URL"}, {"Logo URL"}),
+				    #"Selected Columns" = Table.SelectColumns(#"Expanded Logos", {"PublisherClean", "PublisherGroup", "PublisherGroup Order", "Publisher Rank", "Logo URL"})
+				in
+				    #"Selected Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

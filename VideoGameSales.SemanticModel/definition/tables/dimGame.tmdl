@@ -1,0 +1,50 @@
+table dimGame
+	lineageTag: 17ba634e-e8e3-5f38-afab-57a1f17f604b
+
+	column Name
+		dataType: string
+		isKey
+		lineageTag: cf6febc5-ad0b-50ae-bda6-5f87dc965edf
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Rank by Global_Sales summed over platforms (by name).
+	column 'Game Rank'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d07eb2f-856c-570e-bdbc-c5b2f8a12dba
+		summarizeBy: none
+		sourceColumn: Game Rank
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Full image URL from the Cover Mapping query (top 50 games).
+	column 'Cover URL'
+		dataType: string
+		lineageTag: f1692c78-f61b-5a4c-b3a6-ea3d7a4d61c5
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: Cover URL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimGame = m
+		mode: import
+		source =
+				let
+				    Source = Table.Group(stgGames, {"Name"}, {{"Sales", each List.Sum([Global_Sales]), type number}}),
+				    // Games are ranked BY NAME, summed across platforms.
+				    Sorted = Table.Sort(Source, {{"Sales", Order.Descending}, {"Name", Order.Ascending}}),
+				    #"Added Game Rank" = Table.AddIndexColumn(Sorted, "Game Rank", 1, 1, Int64.Type),
+				    #"Merged Covers" = Table.NestedJoin(#"Added Game Rank", {"Name"}, #"Cover Mapping", {"Name"}, "Covers", JoinKind.LeftOuter),
+				    #"Expanded Covers" = Table.ExpandTableColumn(#"Merged Covers", "Covers", {"Cover URL"}, {"Cover URL"}),
+				    #"Selected Columns" = Table.SelectColumns(#"Expanded Covers", {"Name", "Game Rank", "Cover URL"})
+				in
+				    #"Selected Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

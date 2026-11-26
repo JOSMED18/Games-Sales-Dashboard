@@ -1,0 +1,132 @@
+expression 'Data Folder' = "C:\Data\GamesSales\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 673fe49f-d783-5499-9ff9-e3cd066339d7
+
+	annotation PBI_ResultType = Text
+
+expression 'Top N Publishers' = 15 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: 12161ce0-c3e2-51de-acbb-237569b57765
+
+	annotation PBI_ResultType = Number
+
+expression 'Last Full Year' = 2015 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: 65ce792c-4f68-5390-9021-f81b334082b7
+
+	annotation PBI_ResultType = Number
+
+expression 'Publisher Mapping' =
+		let
+		    Source = #table(type table [Publisher = text, PublisherClean = text], {{"Sony Computer Entertainment Europe", "Sony Computer Entertainment"}, {"Sony Computer Entertainment America", "Sony Computer Entertainment"}, {"Activision Blizzard", "Activision"}, {"Activision Value", "Activision"}, {"Ubisoft Annecy", "Ubisoft"}, {"Square", "Square Enix"}, {"SquareSoft", "Square Enix"}})
+		in
+		    Source
+	lineageTag: 2daa8347-f586-5eed-baed-ef0397e1c01a
+
+	annotation PBI_ResultType = Table
+
+expression 'Logo Mapping' =
+		let
+		    // verified Wikimedia links (full URLs, used as-is by the HTML measures). PublisherClean must match dimPublisher exactly.
+		    Source = #table(type table [PublisherClean = text, #"Logo URL" = text], {
+		        {"Nintendo", "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Nintendo_logo.svg/250px-Nintendo_logo.svg.png"},
+		        {"Electronic Arts", "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Electronic_Arts_2020.svg/250px-Electronic_Arts_2020.svg.png"},
+		        {"Activision", "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Activision.svg/250px-Activision.svg.png"},
+		        {"Sony Computer Entertainment", "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/PlayStation_logo.svg/250px-PlayStation_logo.svg.png"},
+		        {"Ubisoft", "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Ubisoft_logo.svg/250px-Ubisoft_logo.svg.png"},
+		        {"Take-Two Interactive", "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Take-Two_Interactive_Logo.svg/250px-Take-Two_Interactive_Logo.svg.png"},
+		        {"THQ", "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/THQ_logo.svg/250px-THQ_logo.svg.png"},
+		        {"Konami Digital Entertainment", "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Konami_4th_logo_2.svg/250px-Konami_4th_logo_2.svg.png"},
+		        {"Sega", "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/SEGA_logo.svg/250px-SEGA_logo.svg.png"},
+		        {"Namco Bandai Games", "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Namco_Bandai_Games_logo.svg/250px-Namco_Bandai_Games_logo.svg.png"},
+		        {"Microsoft Game Studios", "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Microsoft_Game_Studios.svg/250px-Microsoft_Game_Studios.svg.png"},
+		        {"Square Enix", "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Square_Enix_logo.svg/250px-Square_Enix_logo.svg.png"},
+		        {"Capcom", "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Capcom_logo.svg/250px-Capcom_logo.svg.png"},
+		        {"Atari", "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Atari_logo.svg/250px-Atari_logo.svg.png"},
+		        {"Warner Bros. Interactive Entertainment", "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Warner_Bros._Games.svg/250px-Warner_Bros._Games.svg.png"},
+		        {"Disney Interactive Studios", "https://upload.wikimedia.org/wikipedia/en/thumb/3/39/Disney_Interactive_Studios_logo.png/250px-Disney_Interactive_Studios_logo.png"},
+		        {"Eidos Interactive", "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Eidos_logo.svg/250px-Eidos_logo.svg.png"},
+		        {"LucasArts", "https://upload.wikimedia.org/wikipedia/en/thumb/c/ce/Lucasarts_logo.svg/250px-Lucasarts_logo.svg.png"},
+		        {"Bethesda Softworks", "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Bethesda_Softworks_Logo.svg/250px-Bethesda_Softworks_Logo.svg.png"},
+		        {"Midway Games", "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Midway_Games_logo.svg/250px-Midway_Games_logo.svg.png"}
+		    })
+		in
+		    Source
+	lineageTag: b335ce56-6489-5860-ac45-87ba80ecdfc4
+
+	annotation PBI_ResultType = Table
+
+expression 'Cover Mapping' =
+		let
+		    // verified Wikimedia / Wikipedia cover links (full URLs, used as-is by the HTML measures). Name must match factGames[Name] exactly.
+		    Source = #table(type table [Name = text, #"Cover URL" = text], {
+		        {"Wii Sports", "https://upload.wikimedia.org/wikipedia/en/thumb/5/54/Wii_Sports_Sleeve_Cover_Art.jpg/250px-Wii_Sports_Sleeve_Cover_Art.jpg"},
+		        {"Grand Theft Auto V", "https://upload.wikimedia.org/wikipedia/en/thumb/a/a5/Grand_Theft_Auto_V.png/250px-Grand_Theft_Auto_V.png"},
+		        {"Super Mario Bros.", "https://upload.wikimedia.org/wikipedia/en/0/03/Super_Mario_Bros._box.png"},
+		        {"Tetris", "https://upload.wikimedia.org/wikipedia/en/thumb/4/4a/Tetris_Boxshot.jpg/250px-Tetris_Boxshot.jpg"},
+		        {"Mario Kart Wii", "https://upload.wikimedia.org/wikipedia/en/d/d6/Mario_Kart_Wii.png"},
+		        {"Wii Sports Resort", "https://upload.wikimedia.org/wikipedia/en/thumb/1/16/Wii_Sports_Resort_boxart.png/250px-Wii_Sports_Resort_boxart.png"},
+		        {"Pokemon Red/Pokemon Blue", "https://upload.wikimedia.org/wikipedia/en/thumb/a/af/Pok%C3%A9mon_Red_and_Blue_cover_art.webp/250px-Pok%C3%A9mon_Red_and_Blue_cover_art.webp"},
+		        {"Call of Duty: Black Ops", "https://upload.wikimedia.org/wikipedia/en/thumb/0/02/CoD_Black_Ops_cover.png/250px-CoD_Black_Ops_cover.png"},
+		        {"Call of Duty: Modern Warfare 3", "https://upload.wikimedia.org/wikipedia/en/thumb/b/bf/Call_of_Duty_Modern_Warfare_3_box_art.png/250px-Call_of_Duty_Modern_Warfare_3_box_art.png"},
+		        {"New Super Mario Bros.", "https://upload.wikimedia.org/wikipedia/en/thumb/d/db/NewSuperMarioBrothers.jpg/250px-NewSuperMarioBrothers.jpg"},
+		        {"Call of Duty: Black Ops II", "https://upload.wikimedia.org/wikipedia/en/thumb/0/05/Call_of_Duty_Black_Ops_II_box_artwork.png/250px-Call_of_Duty_Black_Ops_II_box_artwork.png"},
+		        {"Wii Play", "https://upload.wikimedia.org/wikipedia/en/thumb/9/9f/Wii_Play_Europe.jpg/250px-Wii_Play_Europe.jpg"},
+		        {"New Super Mario Bros. Wii", "https://upload.wikimedia.org/wikipedia/en/thumb/8/8f/NewSuperMarioBrosWiiBoxart.png/250px-NewSuperMarioBrosWiiBoxart.png"},
+		        {"Duck Hunt", "https://upload.wikimedia.org/wikipedia/en/thumb/1/14/DuckHuntBox.jpg/250px-DuckHuntBox.jpg"},
+		        {"Call of Duty: Ghosts", "https://upload.wikimedia.org/wikipedia/en/thumb/9/9c/Call_of_duty_ghosts_box_art.jpg/250px-Call_of_duty_ghosts_box_art.jpg"},
+		        {"Super Mario World", "https://upload.wikimedia.org/wikipedia/en/thumb/3/32/Super_Mario_World_Coverart.png/250px-Super_Mario_World_Coverart.png"},
+		        {"Call of Duty: Black Ops 3", "https://upload.wikimedia.org/wikipedia/en/thumb/b/b1/Black_Ops_3.jpg/250px-Black_Ops_3.jpg"},
+		        {"Call of Duty: Modern Warfare 2", "https://upload.wikimedia.org/wikipedia/en/thumb/5/52/Call_of_Duty_Modern_Warfare_2_%282009%29_cover.png/250px-Call_of_Duty_Modern_Warfare_2_%282009%29_cover.png"},
+		        {"Nintendogs", "https://upload.wikimedia.org/wikipedia/en/thumb/8/82/Dalmatianfriends.jpg/250px-Dalmatianfriends.jpg"},
+		        {"Grand Theft Auto: San Andreas", "https://upload.wikimedia.org/wikipedia/en/thumb/c/c4/GTASABOX.jpg/250px-GTASABOX.jpg"},
+		        {"Minecraft", "https://upload.wikimedia.org/wikipedia/en/thumb/b/be/Minecraft_game_logo_2023.png/250px-Minecraft_game_logo_2023.png"},
+		        {"Mario Kart DS", "https://upload.wikimedia.org/wikipedia/en/thumb/8/86/Mario_Kart_DS_cover.jpg/250px-Mario_Kart_DS_cover.jpg"},
+		        {"Pokemon Gold/Pokemon Silver", "https://upload.wikimedia.org/wikipedia/en/thumb/4/4c/Pok%C3%A9mon_box_art_-_Gold_Version.png/250px-Pok%C3%A9mon_box_art_-_Gold_Version.png"},
+		        {"Wii Fit", "https://upload.wikimedia.org/wikipedia/en/thumb/5/5b/Wii_Fit_PAL_boxart.JPG/250px-Wii_Fit_PAL_boxart.JPG"},
+		        {"Super Mario Bros. 3", "https://upload.wikimedia.org/wikipedia/en/thumb/a/a5/Super_Mario_Bros._3_coverart.png/250px-Super_Mario_Bros._3_coverart.png"},
+		        {"Grand Theft Auto IV", "https://upload.wikimedia.org/wikipedia/en/thumb/b/b7/Grand_Theft_Auto_IV_cover.jpg/250px-Grand_Theft_Auto_IV_cover.jpg"},
+		        {"Super Mario 64", "https://upload.wikimedia.org/wikipedia/en/thumb/e/e9/Super_Mario_64.png/250px-Super_Mario_64.png"},
+		        {"Wii Fit Plus", "https://upload.wikimedia.org/wikipedia/en/thumb/5/5b/Wii_Fit_PAL_boxart.JPG/250px-Wii_Fit_PAL_boxart.JPG"},
+		        {"Call of Duty: Advanced Warfare", "https://upload.wikimedia.org/wikipedia/en/thumb/3/3b/Advanced_Warfare.jpg/250px-Advanced_Warfare.jpg"},
+		        {"Kinect Adventures!", "https://upload.wikimedia.org/wikipedia/en/thumb/0/04/Kinect_Adventures_cover.jpg/250px-Kinect_Adventures_cover.jpg"},
+		        {"Brain Age: Train Your Brain in Minutes a Day", "https://upload.wikimedia.org/wikipedia/en/thumb/e/ef/NDS_BrainTrainingForAdults.jpg/250px-NDS_BrainTrainingForAdults.jpg"},
+		        {"The Elder Scrolls V: Skyrim", "https://upload.wikimedia.org/wikipedia/en/1/15/The_Elder_Scrolls_V_Skyrim_cover.png"},
+		        {"FIFA 15", "https://upload.wikimedia.org/wikipedia/en/thumb/2/23/FIFA_15_Cover_Art.jpg/250px-FIFA_15_Cover_Art.jpg"},
+		        {"Pokemon Diamond/Pokemon Pearl", "https://upload.wikimedia.org/wikipedia/en/thumb/2/2e/PokemonDiamondPearlBoxArt.jpg/250px-PokemonDiamondPearlBoxArt.jpg"},
+		        {"Call of Duty 4: Modern Warfare", "https://upload.wikimedia.org/wikipedia/en/thumb/5/5f/Call_of_Duty_4_Modern_Warfare.jpg/250px-Call_of_Duty_4_Modern_Warfare.jpg"},
+		        {"Super Mario Land", "https://upload.wikimedia.org/wikipedia/en/thumb/2/22/Super-mario-land-gameboy-boxart.png/250px-Super-mario-land-gameboy-boxart.png"},
+		        {"Battlefield 3", "https://upload.wikimedia.org/wikipedia/en/thumb/6/69/Battlefield_3_Game_Cover.jpg/250px-Battlefield_3_Game_Cover.jpg"},
+		        {"FIFA 14", "https://upload.wikimedia.org/wikipedia/en/thumb/e/e3/FIFA_14.jpeg/250px-FIFA_14.jpeg"},
+		        {"FIFA 16", "https://upload.wikimedia.org/wikipedia/en/thumb/2/27/FIFA_16_cover.jpg/250px-FIFA_16_cover.jpg"},
+		        {"Guitar Hero III: Legends of Rock", "https://upload.wikimedia.org/wikipedia/en/thumb/9/93/Guitar-hero-iii-cover-image.jpg/250px-Guitar-hero-iii-cover-image.jpg"},
+		        {"Grand Theft Auto: Vice City", "https://upload.wikimedia.org/wikipedia/en/thumb/c/ce/Vice-city-cover.jpg/250px-Vice-city-cover.jpg"},
+		        {"FIFA Soccer 13", "https://upload.wikimedia.org/wikipedia/en/thumb/5/51/FIFA_13_Global_Cover.jpeg/250px-FIFA_13_Global_Cover.jpeg"},
+		        {"Call of Duty: World at War", "https://upload.wikimedia.org/wikipedia/en/thumb/6/69/WAW_Cover_Art.jpg/250px-WAW_Cover_Art.jpg"},
+		        {"Pokemon Ruby/Pokemon Sapphire", "https://upload.wikimedia.org/wikipedia/en/thumb/b/be/PokemonRubySapphireBox.jpg/250px-PokemonRubySapphireBox.jpg"},
+		        {"LEGO Star Wars: The Complete Saga", "https://upload.wikimedia.org/wikipedia/en/thumb/5/56/Lego_Star_Wars-The_Complete_Saga.jpg/250px-Lego_Star_Wars-The_Complete_Saga.jpg"},
+		        {"The Sims 3", "https://upload.wikimedia.org/wikipedia/en/thumb/6/6f/Sims3cover.jpg/250px-Sims3cover.jpg"},
+		        {"Pokemon Black/Pokemon White", "https://upload.wikimedia.org/wikipedia/en/thumb/e/e1/Pokemon_Black_Box_Artwork.jpg/250px-Pokemon_Black_Box_Artwork.jpg"},
+		        {"Brain Age 2: More Training in Minutes a Day", "https://upload.wikimedia.org/wikipedia/en/thumb/f/f4/Brain_Age_2_-_More_Training_in_Minutes_a_Day%21_Coverart.png/250px-Brain_Age_2_-_More_Training_in_Minutes_a_Day%21_Coverart.png"},
+		        {"Gran Turismo 3: A-Spec", "https://upload.wikimedia.org/wikipedia/en/thumb/8/83/Gran_Turismo_3_%28Original%29.jpg/250px-Gran_Turismo_3_%28Original%29.jpg"},
+		        {"Pokémon Yellow: Special Pikachu Edition", "https://upload.wikimedia.org/wikipedia/en/thumb/a/af/Pok%C3%A9mon_Red_and_Blue_cover_art.webp/250px-Pok%C3%A9mon_Red_and_Blue_cover_art.webp"}
+		    })
+		in
+		    Source
+	lineageTag: dc8aac0b-010c-57a8-926d-e3fbbe035931
+
+	annotation PBI_ResultType = Table
+
+expression stgGames =
+		let
+		    Source = Csv.Document(File.Contents(#"Data Folder" & "vgsales.csv"), [Delimiter = ",", Columns = 11, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		    #"Typed Columns" = Table.TransformColumns(#"Promoted Headers", {{"Rank", each Number.FromText(_, "en-US"), Int64.Type}, {"Name", each Text.Trim(_), type text}, {"Platform", each Text.Trim(_), type text}, {"Year", each if _ = null or Text.Trim(_) = "" or _ = "N/A" then null else Number.FromText(_, "en-US"), Int64.Type}, {"Genre", each Text.Trim(_), type text}, {"Publisher", each if _ = null or Text.Trim(_) = "" or _ = "N/A" or _ = "Unknown" then "Unknown" else Text.Trim(_), type text}, {"NA_Sales", each Number.FromText(_, "en-US"), type number}, {"EU_Sales", each Number.FromText(_, "en-US"), type number}, {"JP_Sales", each Number.FromText(_, "en-US"), type number}, {"Other_Sales", each Number.FromText(_, "en-US"), type number}, {"Global_Sales", each Number.FromText(_, "en-US"), type number}}),
+		    #"Merged Mapping" = Table.NestedJoin(#"Typed Columns", {"Publisher"}, #"Publisher Mapping", {"Publisher"}, "Map", JoinKind.LeftOuter),
+		    #"Expanded Mapping" = Table.ExpandTableColumn(#"Merged Mapping", "Map", {"PublisherClean"}, {"Mapped"}),
+		    #"Added PublisherClean" = Table.AddColumn(#"Expanded Mapping", "PublisherClean", each if [Mapped] = null then [Publisher] else [Mapped], type text),
+		    #"Removed Mapped" = Table.RemoveColumns(#"Added PublisherClean", {"Mapped"}),
+		    #"Added YearKey" = Table.AddColumn(#"Removed Mapped", "YearKey", each if [Year] = null then 9999 else [Year], Int64.Type)
+		in
+		    #"Added YearKey"
+	lineageTag: a2910afe-7edb-54ff-b482-df5461111a01
+
+	annotation PBI_ResultType = Table
+

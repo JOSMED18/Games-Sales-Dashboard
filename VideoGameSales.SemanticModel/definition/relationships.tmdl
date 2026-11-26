@@ -1,0 +1,20 @@
+relationship 3dac5c57-e779-5988-b390-b34fd15a6862
+	fromColumn: factGames.PublisherClean
+	toColumn: dimPublisher.PublisherClean
+
+relationship c6631436-fae7-5a5a-9ccc-31ef3e0c7845
+	fromColumn: factGames.YearKey
+	toColumn: dimYear.YearKey
+
+relationship 4dc2bad6-65d7-5dec-8b58-0898a4ab700d
+	fromColumn: factGames.Name
+	toColumn: dimGame.Name
+
+relationship 7415d2e0-1589-5fb0-b180-f646bc12e077
+	fromColumn: factRegionSales.Rank
+	toColumn: factGames.Rank
+
+relationship bf57f5ec-af09-54c8-8845-6f1381d3bbab
+	fromColumn: factRegionSales.Region
+	toColumn: Region.Region
+

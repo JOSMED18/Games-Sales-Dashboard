@@ -1,0 +1,44 @@
+table Region
+	lineageTag: 67ffc1d6-d9af-56ae-9f89-39e5f5f8fd8a
+
+	column Region
+		dataType: string
+		isKey
+		lineageTag: 8723131c-0ea1-5945-948d-b50f1da229b1
+		summarizeBy: none
+		sourceColumn: Region
+		sortByColumn: 'Region Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	/// NA / EU / JP / OT. NA, EU and JP match Globe View[View].
+	column 'Region Code'
+		dataType: string
+		lineageTag: a9f97fb5-d076-599a-b00d-bb2bd2cf4746
+		summarizeBy: none
+		sourceColumn: Region Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Region Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3d2adf3b-1cb8-5fb6-98be-daf394b3ed3b
+		summarizeBy: none
+		sourceColumn: Region Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Region = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Region = text, #"Region Code" = text, #"Region Order" = Int64.Type], {{"North America", "NA", 1}, {"Europe", "EU", 2}, {"Japan", "JP", 3}, {"Other", "OT", 4}})
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

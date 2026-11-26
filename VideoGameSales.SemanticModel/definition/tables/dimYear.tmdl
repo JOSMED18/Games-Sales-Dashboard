@@ -1,0 +1,73 @@
+table dimYear
+	lineageTag: 2bbab438-1c35-50d3-9fa9-514628f65c66
+
+	column YearKey
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 4941ded3-9627-5f1c-ade2-76befe709b4b
+		summarizeBy: none
+		sourceColumn: YearKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Year label as text; includes the Unknown member (sorted last).
+	column Year
+		dataType: string
+		lineageTag: e83c128f-9dd6-50f2-a032-fe627f3a2372
+		summarizeBy: none
+		sourceColumn: Year
+		sortByColumn: YearKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Numeric year; blank for Unknown.
+	column 'Year Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7abe8745-d5a9-5d00-99ce-e36bff1ac34b
+		summarizeBy: none
+		sourceColumn: Year Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsFullYear
+		dataType: boolean
+		lineageTag: d4c5c826-7af7-585f-a894-5206f35bb1f7
+		summarizeBy: none
+		sourceColumn: IsFullYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Status'
+		dataType: string
+		lineageTag: b5717be5-83d3-5655-a823-8193be4cf802
+		summarizeBy: none
+		sourceColumn: Year Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dimYear = m
+		mode: import
+		source =
+				let
+				    Years = Table.Distinct(Table.SelectRows(Table.SelectColumns(stgGames, {"Year"}), each [Year] <> null)),
+				    #"Added YearKey" = Table.AddColumn(Years, "YearKey", each [Year], type number),
+				    #"Added Label" = Table.AddColumn(#"Added YearKey", "Year Label", each Text.From([Year]), type text),
+				    // Full year = Year <= query parameter "Last Full Year" (default 2015). 2016+ is partial; 2020 is bad data.
+				    #"Added IsFullYear" = Table.AddColumn(#"Added Label", "IsFullYear", each [Year] <= #"Last Full Year", type logical),
+				    #"Added Status" = Table.AddColumn(#"Added IsFullYear", "Year Status", each if [Year] <= #"Last Full Year" then "Full year" else "Not a full year", type text),
+				    UnknownYear = #table(type table [Year = nullable number, YearKey = number, #"Year Label" = text, IsFullYear = logical, #"Year Status" = text], {{null, 9999, "Unknown", false, "Unknown year"}}),
+				    Combined = Table.Combine({#"Added Status", UnknownYear}),
+				    Sorted = Table.Sort(Combined, {{"YearKey", Order.Ascending}}),
+				    Renamed = Table.RenameColumns(Sorted, {{"Year", "Year Number"}, {"Year Label", "Year"}}),
+				    #"Changed Type" = Table.TransformColumnTypes(Renamed, {{"Year Number", Int64.Type}, {"YearKey", Int64.Type}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Changed Type", {"YearKey", "Year", "Year Number", "IsFullYear", "Year Status"})
+				in
+				    #"Reordered Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

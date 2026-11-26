@@ -1,0 +1,8 @@
+# Power BI Desktop local files (never commit)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.abf
+
+# Local backups and recordings
+_backup*/
+*.mp4

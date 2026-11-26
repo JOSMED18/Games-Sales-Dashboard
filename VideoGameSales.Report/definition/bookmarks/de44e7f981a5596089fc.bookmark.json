@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Tutorial Open",
+  "name": "de44e7f981a5596089fc",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "7416e49d85d75ff4bef5",
+      "45b45d77f7b856f59ac1",
+      "4f52a9a668d9581dbe8c"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "6a56fb0e7c8e51e0960e",
+    "sections": {
+      "6a56fb0e7c8e51e0960e": {
+        "visualContainers": {
+          "7416e49d85d75ff4bef5": {
+            "singleVisual": {
+              "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855"
+            }
+          },
+          "45b45d77f7b856f59ac1": {
+            "singleVisual": {
+              "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855"
+            }
+          },
+          "4f52a9a668d9581dbe8c": {
+            "singleVisual": {
+              "visualType": "actionButton"
+            }
+          }
+        }
+      }
+    }
+  }
+}

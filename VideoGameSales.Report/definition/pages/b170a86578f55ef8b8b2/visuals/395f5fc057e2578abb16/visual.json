@@ -1,0 +1,86 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "395f5fc057e2578abb16",
+  "position": {
+    "x": 620,
+    "y": 580,
+    "z": 80,
+    "height": 260,
+    "width": 1200,
+    "tabOrder": 80
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Tester notes (3 unknowns)",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#12203B",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1. Stacking: with the .htmlViewerEntry stylesheet the rows should overlay (sphere + land + region shapes + callout). If they stack vertically, absolute positioning is being ignored.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#3C5280"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2. Click: click a chip (or a region shape on the View page). Table and cards below must filter to that region and the globe must rotate. If the globe click does nothing, pointer-events:none is blocking it.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#3C5280"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "3. Tooltip: hover a chip (or a region shape on the View page). The 'Region Tooltip' page should appear for that region.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#3C5280"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

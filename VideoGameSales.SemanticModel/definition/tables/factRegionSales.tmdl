@@ -1,0 +1,48 @@
+table factRegionSales
+	lineageTag: 156665b7-a46b-55f6-bc9d-11823dc30e19
+
+	column Rank
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ea7c21b9-a442-5db0-ad21-cda83c6442b9
+		summarizeBy: none
+		sourceColumn: Rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		isHidden
+		lineageTag: 9dd88ace-50af-5731-ba8f-a0246f691e51
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: eb90bd29-6a51-5989-ad03-103a4af4b5a2
+		summarizeBy: none
+		sourceColumn: Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	partition factRegionSales = m
+		mode: import
+		source =
+				let
+				    Source = Table.SelectColumns(stgGames, {"Rank", "NA_Sales", "EU_Sales", "JP_Sales", "Other_Sales"}),
+				    Unpivoted = Table.UnpivotOtherColumns(Source, {"Rank"}, "Source Column", "Sales"),
+				    #"Added Region" = Table.AddColumn(Unpivoted, "Region", each if [Source Column] = "NA_Sales" then "North America" else if [Source Column] = "EU_Sales" then "Europe" else if [Source Column] = "JP_Sales" then "Japan" else "Other", type text),
+				    #"Selected Columns" = Table.SelectColumns(#"Added Region", {"Rank", "Region", "Sales"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Selected Columns", {{"Rank", Int64.Type}, {"Region", type text}, {"Sales", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

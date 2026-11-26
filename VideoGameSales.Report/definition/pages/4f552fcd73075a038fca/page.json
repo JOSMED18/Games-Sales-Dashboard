@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "4f552fcd73075a038fca",
+  "displayName": "Globe Test (View)",
+  "displayOption": "FitToWidth",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "9656a92d4a8753878ba9",
+      "target": "2dd4463690ed51beba00",
+      "type": "DataFilter"
+    },
+    {
+      "source": "2dd4463690ed51beba00",
+      "target": "9656a92d4a8753878ba9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2dd4463690ed51beba00",
+      "target": "76497bb90b0e5907b7d9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "76497bb90b0e5907b7d9",
+      "target": "9656a92d4a8753878ba9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9656a92d4a8753878ba9",
+      "target": "76497bb90b0e5907b7d9",
+      "type": "NoFilter"
+    }
+  ],
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#E3E3E3'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#E3E3E3'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

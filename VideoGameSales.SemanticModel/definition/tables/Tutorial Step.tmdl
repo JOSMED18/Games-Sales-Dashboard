@@ -1,0 +1,41 @@
+table 'Tutorial Step'
+	lineageTag: c4375767-469d-5202-b475-08061b4e69ea
+
+	/// Step number 1 to 8.
+	column Step
+		dataType: int64
+		formatString: 0
+		lineageTag: 735741d2-fabc-51e2-a3ee-c9427ab0b6e3
+		summarizeBy: none
+		sourceColumn: [Step]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		lineageTag: 2aaa27ed-e36a-5eac-9601-d7994798f166
+		summarizeBy: none
+		sourceColumn: [Title]
+		sortByColumn: Step
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Tutorial Step' = calculated
+		mode: import
+		source =
+				-- Calculated table (disconnected, no relationships). Sort 'Tutorial Step'[Title] by 'Tutorial Step'[Step]. Hide the Title column if you like.
+				DATATABLE (
+				    "Step", INTEGER,
+				    "Title", STRING,
+				    {
+				        { 1, "Welcome" },
+				        { 2, "Publishers" },
+				        { 3, "Publisher panel" },
+				        { 4, "Globe" },
+				        { 5, "Regions" },
+				        { 6, "Key numbers" },
+				        { 7, "Favorite games" },
+				        { 8, "Ready" }
+				    }
+				)
+

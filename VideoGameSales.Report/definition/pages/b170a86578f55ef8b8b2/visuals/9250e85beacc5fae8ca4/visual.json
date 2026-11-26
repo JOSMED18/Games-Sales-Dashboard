@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "9250e85beacc5fae8ca4",
+  "position": {
+    "x": 1300,
+    "y": 430,
+    "z": 70,
+    "height": 110,
+    "width": 320,
+    "tabOrder": 70
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "Leading Genre"
+                }
+              },
+              "queryRef": "Metrics.Leading Genre",
+              "nativeQueryRef": "Leading Genre"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

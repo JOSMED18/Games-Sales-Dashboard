@@ -1,0 +1,159 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "9656a92d4a8753878ba9",
+  "position": {
+    "x": 130,
+    "y": 536,
+    "z": 200,
+    "height": 48,
+    "width": 420,
+    "tabOrder": 200
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "HTML - Globe Region Chips (View)"
+                }
+              },
+              "queryRef": "Metrics.HTML - Globe Region Chips (View)",
+              "nativeQueryRef": "HTML - Globe Region Chips (View)"
+            }
+          ]
+        },
+        "sampling": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Globe View"
+                    }
+                  },
+                  "Property": "View"
+                }
+              },
+              "queryRef": "Globe View.View",
+              "nativeQueryRef": "View"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "compatibility": [
+        {
+          "properties": {
+            "legacyRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylesheet": [
+        {
+          "properties": {
+            "stylesheet": {
+              "expr": {
+                "Literal": {
+                  "Value": "'/* Stylesheet for the Globe Region Chips visual (unverified in Desktop) */\n.htmlViewerEntry { display: inline-block; margin: 4px 5px; cursor: pointer; }\n.htmlViewerEntry.unselected { opacity: .45; }\n.chip { font-family: DIN, \"Segoe UI\", Arial, sans-serif; font-size: 13px; font-weight: 800; color: #FFFFFF; background: #12203B; border: 1.5px solid #FFFFFF; border-radius: 16px; padding: 7px 16px; box-shadow: 0 1px 3px rgba(15,59,82,.25); }\n.chip:hover { background: #3C5280; }\n'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "crossFilter": [
+        {
+          "properties": {
+            "enabled": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

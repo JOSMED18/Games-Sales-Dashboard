@@ -1,0 +1,43 @@
+table 'Globe View'
+	lineageTag: 358bf8ec-c323-5199-98ef-e1fa1532d0e5
+
+	/// Disconnected. NA / EU / JP rotation of the globe.
+	column View
+		dataType: string
+		lineageTag: 479ced72-614c-58ba-924c-8dbc6701fb64
+		summarizeBy: none
+		sourceColumn: View
+		sortByColumn: 'View Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'View Name'
+		dataType: string
+		lineageTag: 88a013ca-6fe4-536b-89a7-6559ccfd38ab
+		summarizeBy: none
+		sourceColumn: View Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'View Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1a9a11ec-7ea2-5e0a-b73a-49c30f91e7c9
+		summarizeBy: none
+		sourceColumn: View Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Globe View' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [View = text, #"View Name" = text, #"View Order" = Int64.Type], {{"NA", "North America", 1}, {"EU", "Europe", 2}, {"JP", "Japan", 3}})
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,143 @@
+table factGames
+	lineageTag: 621022f7-b292-5765-a5ff-f0eadac6301a
+
+	column Rank
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c9c524fe-e4ca-5363-8853-000fdbd7b982
+		summarizeBy: none
+		sourceColumn: Rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 716fdfc8-a16d-5f91-9515-8a91d5e70c3e
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Platform
+		dataType: string
+		lineageTag: 655b23e2-603c-52f4-8695-cf445e6e7241
+		summarizeBy: none
+		sourceColumn: Platform
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Release year, null when the CSV has N/A (271 rows). Use dimYear for slicing.
+	column Year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 438837ea-8a4c-5ef1-a1f3-1abd4feb8847
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Year, or 9999 for the Unknown year member.
+	column YearKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 758e8062-69de-5957-8d13-1415e8ed0097
+		summarizeBy: none
+		sourceColumn: YearKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Genre
+		dataType: string
+		lineageTag: ab73e5ef-f500-587a-8c91-109141dd89fe
+		summarizeBy: none
+		sourceColumn: Genre
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Raw publisher (N/A and blank become Unknown).
+	column Publisher
+		dataType: string
+		isHidden
+		lineageTag: 17180967-0b34-5304-9d41-7b3b63d66227
+		summarizeBy: none
+		sourceColumn: Publisher
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Publisher after the Publisher Mapping merge.
+	column PublisherClean
+		dataType: string
+		isHidden
+		lineageTag: ee85b9a4-8cdd-5130-9096-6ca5d9176ef8
+		summarizeBy: none
+		sourceColumn: PublisherClean
+
+		annotation SummarizationSetBy = Automatic
+
+	column NA_Sales
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 108bde98-3785-51b7-95a8-f6edd042baba
+		summarizeBy: none
+		sourceColumn: NA_Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column EU_Sales
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: a39beef1-b25f-5cdc-abe0-e593a1b2fd87
+		summarizeBy: none
+		sourceColumn: EU_Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column JP_Sales
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 18defb10-2377-5fbb-aec3-7b92082c1910
+		summarizeBy: none
+		sourceColumn: JP_Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column Other_Sales
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 5d2c8a72-396e-569e-acc5-5f5983b06878
+		summarizeBy: none
+		sourceColumn: Other_Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Sales in millions of units, as stored. Used directly for global totals.
+	column Global_Sales
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 426049a9-6967-50fb-9590-4fc641d7d1df
+		summarizeBy: none
+		sourceColumn: Global_Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	partition factGames = m
+		mode: import
+		source =
+				let
+				    Source = stgGames,
+				    #"Selected Columns" = Table.SelectColumns(Source, {"Rank", "Name", "Platform", "Year", "YearKey", "Genre", "Publisher", "PublisherClean", "NA_Sales", "EU_Sales", "JP_Sales", "Other_Sales", "Global_Sales"})
+				in
+				    #"Selected Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

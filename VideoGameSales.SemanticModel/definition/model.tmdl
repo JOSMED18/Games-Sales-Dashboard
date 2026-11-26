@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Data Folder", "Top N Publishers", "Last Full Year", "Publisher Mapping", "Logo Mapping", "Cover Mapping", "stgGames", "factGames", "dimPublisher", "dimYear", "dimGame", "Region", "factRegionSales", "Globe View", "Metrics"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table factGames
+ref table dimPublisher
+ref table dimYear
+ref table dimGame
+ref table Region
+ref table factRegionSales
+ref table 'Globe View'
+ref table 'Tutorial Step'
+ref table Metrics
+
+ref cultureInfo en-US
+
